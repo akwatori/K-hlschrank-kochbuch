@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243d32">
+  <meta name="description" content="Finde einfache Rezepte für die Zutaten, die du zu Hause hast.">
+  <title>Kühlschrank-Kochbuch</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./recipes.js" defer></script>
+  <script src="./matcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#zutaten">Direkt zu den Zutaten</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Kühlschrank-Kochbuch</span>
+      <nav aria-label="Inhalt">
+        <a href="#zutaten">Zutaten</a>
+        <a href="#rezepte">Rezepte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Koch, was<br> <em>du da hast.</em></h1>
+        <p>Wähle deine Vorräte und finde Rezepte, die du heute schon kochen kannst.</p>
+        <a class="hero-action" href="#zutaten">Zutaten auswählen</a>
+      </div>
+      <figure class="hero-visual">
+        <img width="1536" height="1024" src="./gurkenbrote.jpg" alt="Zwei geröstete Brote mit Feta und Gurkenscheiben auf einem hellen Teller.">
+        <figcaption><button type="button" id="featured" hidden>Gurkenbrote mit Feta</button></figcaption>
+      </figure>
+    </header>
+
+    <div class="layout">
+      <section class="pantry" id="zutaten" tabindex="-1" aria-labelledby="pantry-title">
+        <header class="pantry-header">
+          <div>
+            <h2 id="pantry-title">Meine Zutaten</h2>
+            <p id="ingredient-count">0 ausgewählt</p>
+          </div>
+          <button type="button" id="clear" disabled>Leeren</button>
+        </header>
+        <div id="groups" class="groups" role="group" aria-label="Lebensmittelgruppe"></div>
+        <div id="pantry-groups"></div>
+        <p id="selection" class="selection" hidden></p>
+        <p class="pantry-note">Öl, Salz, Pfeffer und Wasser zählen zur Grundausstattung.</p>
+      </section>
+
+      <section class="results" id="rezepte" tabindex="-1" aria-labelledby="recipes-title">
+        <header class="results-header">
+          <h2 id="recipes-title">Passende Rezepte</h2>
+          <p id="results-count" role="status"></p>
+        </header>
+        <div class="filters" role="group" aria-label="Rezepte filtern">
+          <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" data-filter="ready" aria-pressed="false">Sofort kochbar</button>
+          <button type="button" data-filter="almost" aria-pressed="false">Höchstens 2 fehlen</button>
+        </div>
+        <div id="recipes" class="recipes"></div>
+        <div class="empty" id="empty" hidden>
+          <h3>Keine passenden Rezepte</h3>
+          <p>Wähle weitere Zutaten oder zeige alle Gerichte an.</p>
+          <button type="button" id="show-all">Alle Rezepte anzeigen</button>
+        </div>
+        <noscript>Aktiviere JavaScript, um Rezepte nach deinen Zutaten zu filtern.</noscript>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="recipe-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <p id="detail-meta" class="recipe-meta"></p>
+        <form method="dialog"><button class="close" type="submit" autofocus>Schließen</button></form>
+      </div>
+      <div class="dialog-content">
+        <h2 id="detail-title"></h2>
+        <h3>Zutaten</h3>
+        <ul id="detail-ingredients"></ul>
+        <h3>Zubereitung</h3>
+        <ol id="detail-steps"></ol>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
