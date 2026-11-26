@@ -22,8 +22,6 @@ Die Auswahl, Filter und Rezeptdetails können mit der Tastatur bedient werden. D
 
 Tests mit Node.js 22 oder neuer ausführen. Im Projektordner `node --test matcher.test.cjs` eingeben.
 
-Für GitHub Pages alle Projektdateien in das Stammverzeichnis eines Repositorys laden und dieses Verzeichnis als Veröffentlichungsquelle auswählen.
-
 <details>
 <summary>ImageGen-Prompt für das Titelbild</summary>
 
